@@ -47,8 +47,13 @@ if Volunteer_Name in Data:
 else:
     print("Not in dictionary.")
 
+
+data = {}
+with open("Volunteer_Data.json", "a") as input:
+    data = json.load(input)
 # Read JSON Data, Fill In Volunteer Data
 # with open("Volunteer_Data.json", "a") as output:
+# Testing JSON capabilities before making logic to find or create volunteer data.
 
 Coin_Validated = False
 
@@ -115,12 +120,5 @@ else:
 # List of volunteers, bags counted and overall accuracy.
 # Update final json data
 
-Data = open("Volunteer_Data.json", "a")
-if Volunteer_Name in Data:
-    print(f"Test worked {Volunteer_Name}")
-elif Volunteer_Name not in Data:
-    Data.write(f"{Volunteer_Data}\n")
-Data.close()
-print(Volunteer_Data)
-
-json.dump(Volunteer_Data, output)
+with open("Volunteer_Data.json", "a") as output:
+    json.dump(Volunteer_Name, output)
