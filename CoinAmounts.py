@@ -10,9 +10,22 @@ Coin_Options = ("£2", "£1", "50p", "20p", "10p", "5p", "2p", "1p")
 Coin_Weight = ("12.00", "8.75", "8.00", "5.00", "6.50", "3.25", "7.12", "3.56")
 Bag_Weight = ("120.00", "175.00", "160.00", "250.00", "325.00", "325.00", "356.00", "356.00")
 
-Volunteer_Name = input(bcolors.OKBLUE + "What is your name? " + bcolors.ENDC).replace(" ","")
-
 # Name Validation, Check Data for pre-existing logs, 
+
+Name_Validation = False
+
+while Name_Validation == False:
+    Volunteer_Name = input(bcolors.OKBLUE + "What is your name? " + bcolors.ENDC).replace(" ","")
+    for char in Volunteer_Name:
+        if  not (("A" <= char and char <= "Z") or ("a" <= char and char <= "z") or (char == " ")):
+            print("Please ensure your inputted name contains letters.")
+        elif (("A" <= char and char <= "Z") or ("a" <= char and char <= "z") or (char == " ")):
+            print("Please ensure your inputted name contains letters.")
+        elif (("A" <= char and char <= "Z") or ("a" <= char and char <= "z") or (char == " ")):
+            print(f"Name validated {Volunteer_Name}.")
+            Name_Validation = True
+        else:
+            print("Name validation error.")
 
 Coin_Validated = False 
 
