@@ -1,3 +1,15 @@
-{"Volunteer_Name": "TestNumber1", "Bags_Checked": "01", "Total_Value": "20", "Total_Accuracy": ""}
-{"Volunteer_Name": "harry", "Bags_Checked": "", "Total_Value": "", "Total_Accuracy": ""}
-{"Volunteer_Name": "Harry", "Bags_Checked": "0", "Total_Value": "", "Total_Accuracy": ""}
+[
+    {
+        "Volunteer_Name": "garrryy",
+        "Bags_Checked": "0",
+        "Total_Value": "",
+        "Total_Accuracy": ""
+    },
+
+    {
+        "Volunteer_Name": "joe",
+        "Bags_Checked": "0",
+        "Total_Value": "",
+        "Total_Accuracy": ""
+    }
+]

@@ -41,18 +41,20 @@ Volunteer_Data = {
     "Total_Accuracy": "",
     }
 
+
+with open("./Volunteer_Data.json", "r") as f:
+    Data = json.load(f)
+
 if Volunteer_Name in Data:
-    print("Name Found")
-    json.load()
-else:
-    print("Not in dictionary.")
+    Volunteer_Data = Data[Volunteer_Name]
+    print(f"Welcome back {Volunteer_Name}.")
+elif Volunteer_Name not in Data:
+    with open("Volunteer_Data.json", "a") as f:
+        json.dump(Volunteer_Data, f, indent = 4)
+        f.write(', \n')
+    print(f"Welcome new Volunteer, nice to meet you {Volunteer_Name}")
 
-
-data = {}
-with open("Volunteer_Data.json", "a") as input:
-    data = json.load(input)
 # Read JSON Data, Fill In Volunteer Data
-# with open("Volunteer_Data.json", "a") as output:
 # Testing JSON capabilities before making logic to find or create volunteer data.
 
 Coin_Validated = False
@@ -119,6 +121,3 @@ else:
 # List of total bags checked and total value, option to see it.
 # List of volunteers, bags counted and overall accuracy.
 # Update final json data
-
-with open("Volunteer_Data.json", "a") as output:
-    json.dump(Volunteer_Name, output)
