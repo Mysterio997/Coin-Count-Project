@@ -40,7 +40,9 @@ Volunteer_Data = {
     "Volunteer_Name": f"{Volunteer_Name}",
     "Bags_Checked": 0,
     "Total_Value": 0,
-    "Total_Accuracy": 0,
+    "Total_Accuracy": "",
+    "Correct_Weight": 0,
+    "Incorrect_Weight": 0,
     }
 
 # Reading The Json and Retrieving All The Dictionaries, Defining Data as all the dictionaries
@@ -59,8 +61,45 @@ elif Volunteer_Name not in Data:
 with open("./Volunteer_Data.json", "w") as f:
     json.dump(Data, f, indent=4)
 
-# Starting Off Coin Validation
-Coin_Validated = False
+# Defining initial variables for validations. Setting them to none so when each validation stage is done they can define them as the required start variables.
+Inital_Message = False
+Coin_Validated = None
+Weight_Calculation = None
+Weight_Validation = None
+
+# Starting Off Inital Message, Checking if volunteer wants to see total bags, all volunteers all check a bag II Coin validated = none so it can be re-defined as false when chosen
+
+while Inital_Message == False:
+    print("=" * 20)
+    print()
+    print("A: Check Bag Weight")
+    print("B: See Total Number Of Bags Checked And Their Total Value")
+    print("C: See list of volunteers, numbers of bags they individually counted and overall Accuracy")
+    print()
+    print("=" * 20)
+    Choice = input(bcolors.OKBLUE + "Thanks for using the program, please input either A, B or C for what you wish to do." + bcolors.ENDC)
+    if Choice.lower() == "a":
+        Coin_Validated = False
+        Inital_Message = True
+    elif Choice.lower() == "b":
+        Total_Price = 0
+        Bags_Checked = 0
+        for volunteer in Data:
+            Total_Price = Total_Price + Data[volunteer]["Total_Value"]
+            Bags_Checked = Bags_Checked + Data[volunteer]["Bags_Checked"]
+        print(f"The total number of bags checked is, {Bags_Checked} and the overall total is £{Total_Price:.2f}")
+        Inital_Message = True
+    elif Choice.lower() == "c":
+        print("Here Is The Following Volunteers, Indiviual Number Of Bags Checked, Indvidiual Accuracy")
+        for volunteer in Data:
+            print(f"{bcolors.OKBLUE}Volunteer Name:{bcolors.ENDC} {Data[volunteer]['Volunteer_Name']}{bcolors.ENDC}, {bcolors.OKBLUE}Bags Checked:{bcolors.ENDC} {Data[volunteer]['Bags_Checked']}, {bcolors.OKBLUE}Total Accuracy:{bcolors.ENDC} {Data[volunteer]['Total_Accuracy']}")
+            Inital_Message = True
+    elif Choice.lower() == "exit":
+        print("Exiting Program Shortly . . . ")
+        exit()
+        Inital_Message = True
+    else: 
+        print(bcolors.OKBLUE + "You have not inputted a valid choice please try again or enter {exit} to exit the program." + bcolors.ENDC)
 
 # Checking Coin is a valid coin option from the Dictionary of coin types and then defining Coin Validation as True to start of Weight Calculation
 while Coin_Validated == False and Name_Validation == True:
@@ -94,12 +133,15 @@ while Weight_Validation == False and Weight_Calculation == True:
     except ValueError:
         print(bcolors.WARNING + "You must input a proper weight, please try again." + bcolors.ENDC)
         Weight_Validation = False
+        Volunteer_Data["Incorrect_Weight"] = Volunteer_Data["Incorrect_Weight"] + 1
     if Weight == None:
         print(bcolors.WARNING + "Invalid Weight Input, please try again." + bcolors.ENDC)
         Weight_Validation = False
+        Volunteer_Data["Incorrect_Weight"] = Volunteer_Data["Incorrect_Weight"] + 1
     elif Weight < 0:
         print(bcolors.WARNING + f"Total weight must be at least {Coin_Weight[ListPosition]} for a bag of {Coin_Options[ListPosition]} coins. You have inputted a negative, please try again." + bcolors.ENDC)
         Weight_Validation = False
+        Volunteer_Data["Incorrect_Weight"] = Volunteer_Data["Incorrect_Weight"] + 1
     elif Weight % float(Coin_Weight[ListPosition]) == 0:
         Valid_Input = True
         if Valid_Input == True and Weight < Required_Weight:
@@ -107,26 +149,32 @@ while Weight_Validation == False and Weight_Calculation == True:
             Add_Coins = Add_Coins / float(Coin_Weight[ListPosition])
             Add_Coins = int(Add_Coins)
             print(bcolors.OKGREEN + f"You must add {Add_Coins} {Coin_Options[ListPosition]} coins to have a valid weight." + bcolors.ENDC)
+            Volunteer_Data["Incorrect_Weight"] = Volunteer_Data["Incorrect_Weight"] + 1
             Weight_Validation = True
         elif Valid_Input == True and Weight > Required_Weight:
             Remove_Coins = Weight - Required_Weight
             Remove_Coins = Remove_Coins / float(Coin_Weight[ListPosition])
             Remove_Coins = int(Remove_Coins)
             print(bcolors.OKGREEN + f"You must remove {Remove_Coins} {Coin_Options[ListPosition]} coins to have a valid weight." + bcolors.ENDC)
+            Volunteer_Data["Incorrect_Weight"] = Volunteer_Data["Incorrect_Weight"] + 1
             Weight_Validation = True
         elif Weight == Required_Weight:
             print(bcolors.OKGREEN + f"The bag is the correct weight, thanks {Volunteer_Name}" + bcolors.ENDC)
+            Volunteer_Data["Correct_Weight"] = Volunteer_Data["Correct_Weight"] + 1
             Weight_Validation = True
             Valid_Weight = True
             Volunteer_Data["Total_Value"] = Volunteer_Data["Total_Value"] + int(Bag_Value[ListPosition])
     else:
         print(bcolors.WARNING + "Weight cannot be resolved by adding or removing coins, please check for foreign objects." + bcolors.ENDC)
+        Volunteer_Data["Incorrect_Weight"] = Volunteer_Data["Incorrect_Weight"] + 1
 else:
     (bcolors.WARNING + "Weight_Validation Error" + bcolors.ENDC)
 
-# List of total bags checked and total value, option to see it.
-# List of volunteers, bags counted and overall accuracy.
-# Update final json data
+# Figuring Out Total Accuracy
+if Weight_Validation == True:
+    Accuracy = Volunteer_Data["Correct_Weight"] / Volunteer_Data["Bags_Checked"] * 100
+    Accuracy = (f"{Accuracy}%")
+    Volunteer_Data["Total_Accuracy"] = Accuracy
 
 # Write the Dictionaries back into the Json file including the new data from the volunteer
 with open("./Volunteer_Data.json", "w") as f:

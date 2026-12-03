@@ -1,33 +1,18 @@
 {
-    "bob": {
-        "Volunteer_Name": "bob",
+    "Harry": {
+        "Volunteer_Name": "Harry",
         "Bags_Checked": 2,
-        "Total_Value": 40,
-        "Total_Accuracy": 0
+        "Total_Value": 30,
+        "Total_Accuracy": 0,
+        "Correct_Weight": 2,
+        "Incorrect_Weight": 0
     },
-    "harry": {
-        "Volunteer_Name": "harry",
-        "Bags_Checked": 1,
-        "Total_Value": 20,
-        "Total_Accuracy": 0
-    },
-    "bobbbyyy": {
-        "Volunteer_Name": "bobbbyyy",
-        "Bags_Checked": 0,
-        "Total_Value": 0,
-        "Total_Accuracy": 0
-    },
-    "lonb": [
-        {
-            "Volunteer_Name": "lonb",
-            "Bags_Checked": 0,
-            "Total_Value": 0,
-            "Total_Accuracy": 0
-        },
-        {
-            "Volunteer_Name": "Total",
-            "Bags_Checked": 0,
-            "Total_Value": 0
-        }
-    ]
+    "John": {
+        "Volunteer_Name": "John",
+        "Bags_Checked": 4,
+        "Total_Value": 10,
+        "Total_Accuracy": "25.0%",
+        "Correct_Weight": 1,
+        "Incorrect_Weight": 3
+    }
 }
