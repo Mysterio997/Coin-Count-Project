@@ -1,25 +1,27 @@
 import json
-with open("Volunteer_Data.json", "r") as file:
-    Data = json.load(file)
+
+# Defining Class Colours For Print Outputs
 class bcolors:
     OKGREEN = '\033[92m'
     OKBLUE = '\033[94m'
     WARNING = '\033[93m'
     ENDC = '\033[0m'
 
+# Defining Dictionary values of each element of the coin and the bag
 Coin_Options = ("£2", "£1", "50p", "20p", "10p", "5p", "2p", "1p")
 Coin_Weight = ("12.00", "8.75", "8.00", "5.00", "6.50", "3.25", "7.12", "3.56")
 Bag_Weight = ("120.00", "175.00", "160.00", "250.00", "325.00", "32.5", "35.6", "356.00")
 Bag_Value = ("20", "20", "10", "10", "5", "5", "1", "1")
 
+# Starting Off Name Validation Handling
 Name_Validation = False
 
+# Checking name is valid letters, does not contain numbers and also length is longer  or equal to 3 which is the shortest name II While Loop
 while Name_Validation == False:
     Volunteer_Name = input(bcolors.OKBLUE + "What is your name? " + bcolors.ENDC).replace(" ","")
     for char in Volunteer_Name:
         if (("A" <= char and char <= "Z" and Volunteer_Name.isdigit() == False and len(Volunteer_Name) >= 3) or ("a" <= char and char <= "z") and len(Volunteer_Name) >= 3):
             Name_Validation = True
-            # print(bcolors.OKGREEN + f"Welcome {Volunteer_Name}" + bcolors.ENDC)
             break
         elif (("A" <= char and char <= "Z" and Volunteer_Name.isdigit() == True and len(Volunteer_Name) >= 3) or ("a" <= char and char <= "z" and Volunteer_Name.isdigit() == False) and len(Volunteer_Name) >= 3):
             print(bcolors.WARNING + f"Please remove any numbers from your input" + bcolors.ENDC)
@@ -33,6 +35,7 @@ while Name_Validation == False:
         else:
             print("Name validation error.")
 
+# Defining Volunteer Data Dictionary
 Volunteer_Data = {
     "Volunteer_Name": f"{Volunteer_Name}",
     "Bags_Checked": 0,
@@ -40,9 +43,11 @@ Volunteer_Data = {
     "Total_Accuracy": 0,
     }
 
+# Reading The Json and Retrieving All The Dictionaries, Defining Data as all the dictionaries
 with open("./Volunteer_Data.json", "r") as f:
     Data = json.load(f)
 
+# If inputted name is in The json file, say welcome back and import the dictionary from json, if not make new dictionary in json with inputted name
 if Volunteer_Name in Data:
     Volunteer_Data = Data[Volunteer_Name]
     print(f"Welcome back {Volunteer_Name}.")
@@ -50,11 +55,14 @@ elif Volunteer_Name not in Data:
     Data[Volunteer_Name] = Volunteer_Data
     print(f"Welcome new Volunteer, nice to meet you {Volunteer_Name}")
 
-# Read JSON Data, Fill In Volunteer Data
-# Testing JSON capabilities before making logic to find or create volunteer data.
+# Initial Write
+with open("./Volunteer_Data.json", "w") as f:
+    json.dump(Data, f, indent=4)
 
+# Starting Off Coin Validation
 Coin_Validated = False
 
+# Checking Coin is a valid coin option from the Dictionary of coin types and then defining Coin Validation as True to start of Weight Calculation
 while Coin_Validated == False and Name_Validation == True:
     Coin = input(bcolors.OKBLUE + "What coin type is the bag full of? Please add £ to the start of your input or p to the end if in pence. " + bcolors.ENDC).replace(" ","")
     if Coin in Coin_Options:
@@ -65,6 +73,7 @@ while Coin_Validated == False and Name_Validation == True:
     else: 
         print(bcolors.WARNING + "Stage 1: Coin Validation Error" + bcolors.ENDC)
 
+# Entire check pulls the position of selected coin and then uses this position in the dictionary of required weight to figure out correct bag weight for coin type 
 while Weight_Calculation == False and Coin_Validated == True:
     ListPosition = Coin_Options.index(Coin)
     Required_Weight = Bag_Weight[ListPosition]
@@ -72,16 +81,16 @@ while Weight_Calculation == False and Coin_Validated == True:
     Weight_Calculation = True
     Weight_Validation = False
 
+# Defining what Weight is and if Input and Weight Is valid.
 Valid_Input = False
 Valid_Weight = False
-
 Weight = None
 
+# Weight Validation, Checking weight by ensuring it is under required weight and if weight is dividied by coin type it is equal to 0 (Ensuring weight makes sense against coin type / can remove or add coins to rectify weight)
 while Weight_Validation == False and Weight_Calculation == True:
     try:
         Weight = int(input(bcolors.OKBLUE + "What is the weight of the bag?" + bcolors.ENDC))
         Volunteer_Data["Bags_Checked"] = Volunteer_Data["Bags_Checked"] + 1
-        Volunteer_Data["Total_Value"] = Volunteer_Data["Total_Value"] + int(Bag_Value[ListPosition])
     except ValueError:
         print(bcolors.WARNING + "You must input a proper weight, please try again." + bcolors.ENDC)
         Weight_Validation = False
@@ -109,6 +118,7 @@ while Weight_Validation == False and Weight_Calculation == True:
             print(bcolors.OKGREEN + f"The bag is the correct weight, thanks {Volunteer_Name}" + bcolors.ENDC)
             Weight_Validation = True
             Valid_Weight = True
+            Volunteer_Data["Total_Value"] = Volunteer_Data["Total_Value"] + int(Bag_Value[ListPosition])
     else:
         print(bcolors.WARNING + "Weight cannot be resolved by adding or removing coins, please check for foreign objects." + bcolors.ENDC)
 else:
@@ -118,5 +128,6 @@ else:
 # List of volunteers, bags counted and overall accuracy.
 # Update final json data
 
+# Write the Dictionaries back into the Json file including the new data from the volunteer
 with open("./Volunteer_Data.json", "w") as f:
     json.dump(Data, f, indent=4)
