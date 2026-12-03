@@ -10,7 +10,7 @@ class bcolors:
 # Defining Dictionary values of each element of the coin and the bag
 Coin_Options = ("£2", "£1", "50p", "20p", "10p", "5p", "2p", "1p")
 Coin_Weight = ("12.00", "8.75", "8.00", "5.00", "6.50", "3.25", "7.12", "3.56")
-Bag_Weight = ("120.00", "175.00", "160.00", "250.00", "325.00", "32.5", "35.6", "356.00")
+Bag_Weight = ("120.00", "175.00", "160.00", "250.00", "325.00", "325.00", "356.00", "356.00")
 Bag_Value = ("20", "20", "10", "10", "5", "5", "1", "1")
 
 # Starting Off Name Validation Handling
@@ -116,7 +116,7 @@ while Coin_Validated == False and Name_Validation == True:
 while Weight_Calculation == False and Coin_Validated == True:
     ListPosition = Coin_Options.index(Coin)
     Required_Weight = Bag_Weight[ListPosition]
-    Required_Weight = int(float(Required_Weight))
+    Required_Weight = float(Required_Weight)
     Weight_Calculation = True
     Weight_Validation = False
 
@@ -128,10 +128,9 @@ Weight = None
 # Weight Validation, Checking weight by ensuring it is under required weight and if weight is dividied by coin type it is equal to 0 (Ensuring weight makes sense against coin type / can remove or add coins to rectify weight)
 while Weight_Validation == False and Weight_Calculation == True:
     try:
-        Weight = int(input(bcolors.OKBLUE + "What is the weight of the bag?" + bcolors.ENDC))
+        Weight = float(input(bcolors.OKBLUE + "What is the weight of the bag?" + bcolors.ENDC))
         Volunteer_Data["Bags_Checked"] = Volunteer_Data["Bags_Checked"] + 1
     except ValueError:
-        print(bcolors.WARNING + "You must input a proper weight, please try again." + bcolors.ENDC)
         Weight_Validation = False
         Volunteer_Data["Incorrect_Weight"] = Volunteer_Data["Incorrect_Weight"] + 1
     if Weight == None:
@@ -142,7 +141,13 @@ while Weight_Validation == False and Weight_Calculation == True:
         print(bcolors.WARNING + f"Total weight must be at least {Coin_Weight[ListPosition]} for a bag of {Coin_Options[ListPosition]} coins. You have inputted a negative, please try again." + bcolors.ENDC)
         Weight_Validation = False
         Volunteer_Data["Incorrect_Weight"] = Volunteer_Data["Incorrect_Weight"] + 1
-    elif Weight % float(Coin_Weight[ListPosition]) == 0:
+    elif Weight == Required_Weight:
+        print(bcolors.OKGREEN + f"The bag is the correct weight, thanks {Volunteer_Name}" + bcolors.ENDC)
+        Volunteer_Data["Correct_Weight"] = Volunteer_Data["Correct_Weight"] + 1
+        Weight_Validation = True
+        Valid_Weight = True
+        Volunteer_Data["Total_Value"] = Volunteer_Data["Total_Value"] + int(Bag_Value[ListPosition])
+    elif round(Weight % float(Coin_Weight[ListPosition]), 2) == 0:
         Valid_Input = True
         if Valid_Input == True and Weight < Required_Weight:
             Add_Coins = Required_Weight - Weight
