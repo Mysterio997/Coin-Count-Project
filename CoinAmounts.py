@@ -19,7 +19,7 @@ while Name_Validation == False:
     for char in Volunteer_Name:
         if (("A" <= char and char <= "Z" and Volunteer_Name.isdigit() == False and len(Volunteer_Name) >= 3) or ("a" <= char and char <= "z") and len(Volunteer_Name) >= 3):
             Name_Validation = True
-            print(bcolors.OKGREEN + f"Welcome {Volunteer_Name}" + bcolors.ENDC)
+            # print(bcolors.OKGREEN + f"Welcome {Volunteer_Name}" + bcolors.ENDC)
             break
         elif (("A" <= char and char <= "Z" and Volunteer_Name.isdigit() == True and len(Volunteer_Name) >= 3) or ("a" <= char and char <= "z" and Volunteer_Name.isdigit() == False) and len(Volunteer_Name) >= 3):
             print(bcolors.WARNING + f"Please remove any numbers from your input" + bcolors.ENDC)
@@ -35,9 +35,9 @@ while Name_Validation == False:
 
 Volunteer_Data = {
     "Volunteer_Name": f"{Volunteer_Name}",
-    "Bags_Checked": "0",
-    "Total_Value": "",
-    "Total_Accuracy": "",
+    "Bags_Checked": 0,
+    "Total_Value": 0,
+    "Total_Accuracy": 0,
     }
 
 with open("./Volunteer_Data.json", "r") as f:
@@ -50,8 +50,6 @@ elif Volunteer_Name not in Data:
     Data[Volunteer_Name] = Volunteer_Data
     print(f"Welcome new Volunteer, nice to meet you {Volunteer_Name}")
 
-with open("./Volunteer_Data.json", "w") as f:
-    json.dump(Data, f, indent=4)
 # Read JSON Data, Fill In Volunteer Data
 # Testing JSON capabilities before making logic to find or create volunteer data.
 
@@ -82,8 +80,8 @@ Weight = None
 while Weight_Validation == False and Weight_Calculation == True:
     try:
         Weight = int(input(bcolors.OKBLUE + "What is the weight of the bag?" + bcolors.ENDC))
-        Volunteer_Data["Bags_Checked"] = Volunteer_Data["Bags_Checked"] + "1"
-        Volunteer_Data["Total_Value"] = Volunteer_Data["Total_Value"] + Bag_Value[ListPosition]
+        Volunteer_Data["Bags_Checked"] = Volunteer_Data["Bags_Checked"] + 1
+        Volunteer_Data["Total_Value"] = Volunteer_Data["Total_Value"] + int(Bag_Value[ListPosition])
     except ValueError:
         print(bcolors.WARNING + "You must input a proper weight, please try again." + bcolors.ENDC)
         Weight_Validation = False
@@ -119,3 +117,6 @@ else:
 # List of total bags checked and total value, option to see it.
 # List of volunteers, bags counted and overall accuracy.
 # Update final json data
+
+with open("./Volunteer_Data.json", "w") as f:
+    json.dump(Data, f, indent=4)
