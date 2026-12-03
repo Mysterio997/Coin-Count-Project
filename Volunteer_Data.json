@@ -1,15 +1,20 @@
-[
-    {
-        "Volunteer_Name": "garrryy",
+{
+    "Volunteer_Name": {
+        "Volunteer_Name": "barry",
         "Bags_Checked": "0",
         "Total_Value": "",
         "Total_Accuracy": ""
     },
-
-    {
-        "Volunteer_Name": "joe",
+    "harry": {
+        "Volunteer_Name": "harry",
+        "Bags_Checked": "0",
+        "Total_Value": "",
+        "Total_Accuracy": ""
+    },
+    "bob": {
+        "Volunteer_Name": "bob",
         "Bags_Checked": "0",
         "Total_Value": "",
         "Total_Accuracy": ""
     }
-]
+}

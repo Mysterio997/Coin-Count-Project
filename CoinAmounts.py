@@ -1,7 +1,6 @@
 import json
 with open("Volunteer_Data.json", "r") as file:
     Data = json.load(file)
-
 class bcolors:
     OKGREEN = '\033[92m'
     OKBLUE = '\033[94m'
@@ -41,7 +40,6 @@ Volunteer_Data = {
     "Total_Accuracy": "",
     }
 
-
 with open("./Volunteer_Data.json", "r") as f:
     Data = json.load(f)
 
@@ -49,11 +47,11 @@ if Volunteer_Name in Data:
     Volunteer_Data = Data[Volunteer_Name]
     print(f"Welcome back {Volunteer_Name}.")
 elif Volunteer_Name not in Data:
-    with open("Volunteer_Data.json", "a") as f:
-        json.dump(Volunteer_Data, f, indent = 4)
-        f.write(', \n')
+    Data[Volunteer_Name] = Volunteer_Data
     print(f"Welcome new Volunteer, nice to meet you {Volunteer_Name}")
 
+with open("./Volunteer_Data.json", "w") as f:
+    json.dump(Data, f, indent=4)
 # Read JSON Data, Fill In Volunteer Data
 # Testing JSON capabilities before making logic to find or create volunteer data.
 
